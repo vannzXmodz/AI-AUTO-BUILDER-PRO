@@ -1,25 +1,22 @@
+
 plugins {
-id ‘net.fabricmc.fabric-loom’ version ‘1.14.0’
+    id 'net.fabricmc.fabric-loom' version '1.14.0'
 }
 
-version = ‘0.1.0’
-group = ‘com.vanz’
+version = '0.1.0'
+group = 'com.vanz'
 
 base {
-archivesName = ‘ai-auto-builder-pro’
-}
-
-repositories {
-mavenCentral()
+    archivesName = 'ai-auto-builder-pro'
 }
 
 dependencies {
-minecraft ‘com.mojang:minecraft:1.21.11’
-mappings loom.officialMojangMappings()
-modImplementation ‘net.fabricmc:fabric-loader:0.18.1’
-modImplementation ‘net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11’
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
 }
 
 tasks.withType(JavaCompile).configureEach {
-options.release = 21
+    options.release = 21
 }
