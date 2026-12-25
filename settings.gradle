@@ -1,12 +1,25 @@
-pluginManagement {
-    repositories {
-        maven {
-            name = "Fabric"
-            url = "https://maven.fabricmc.net/"
-        }
-        gradlePluginPortal()
-        mavenCentral()
-    }
+plugins {
+id ‘net.fabricmc.fabric-loom’ version ‘1.14.0’
 }
 
-rootProject.name = "AI-AUTO-BUILDER-PRO"
+version = ‘0.1.0’
+group = ‘com.vanz’
+
+base {
+archivesName = ‘ai-auto-builder-pro’
+}
+
+repositories {
+mavenCentral()
+}
+
+dependencies {
+minecraft ‘com.mojang:minecraft:1.21.11’
+mappings loom.officialMojangMappings()
+modImplementation ‘net.fabricmc:fabric-loader:0.18.1’
+modImplementation ‘net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11’
+}
+
+tasks.withType(JavaCompile).configureEach {
+options.release = 21
+}
