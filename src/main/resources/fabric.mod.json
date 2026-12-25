@@ -1,23 +1,24 @@
+
 {
-“schemaVersion”: 1,
-“id”: “ai_auto_builder”,
-“version”: “${version}”,
-“name”: “AI Auto Builder Pro”,
-“description”: “Schematic Scanner and Building Assistant”,
-“environment”: “client”,
-“entrypoints”: {
-“client”: [
-“com.vanz.autobuilder.AutoBuilderClient”
-]
-},
-“depends”: {
-“fabricloader”: “>=0.18.1”,
-“minecraft”: “1.21.11”,
-“java”: “>=21”,
-“fabric-api”: “”
-},
-“suggests”: {
-“baritone”: “”,
-“litematica”: “*”
-}
+  "schemaVersion": 1,
+  "id": "ai_auto_builder",
+  "version": "${version}",
+  "name": "AI Auto Builder Pro",
+  "description": "Schematic Scanner and Building Assistant",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.vanz.autobuilder.AutoBuilderClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "baritone": "*",
+    "litematica": "*"
+  }
 }
