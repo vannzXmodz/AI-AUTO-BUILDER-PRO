@@ -10,22 +10,29 @@ import org.lwjgl.glfw.GLFW;
 
 public class AutoBuilderClient implements ClientModInitializer {
 
-private KeyMapping openMenu;
-@Override
-public void onInitializeClient() {
-    openMenu = KeyBindingHelper.registerKeyBinding(
-        new KeyMapping(
-            "key.ai_auto_builder.open",
-            GLFW.GLFW_KEY_RIGHT_SHIFT,
-            KeyMapping.Category.MISC
-        )
-    );
-    ClientTickEvents.END_CLIENT_TICK.register(client -> {
-        while (openMenu.consumeClick()) {
-            client.setScreen(new BuilderScreen());
-        }
-    });
-    SchematicManager.scan();
-}
+    private KeyMapping openMenu;
 
+    @Override
+    public void onInitializeClient() {
+
+        openMenu = KeyBindingHelper.registerKeyBinding(
+            new KeyMapping(
+                "key.ai_auto_builder.open",
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                KeyMapping.Category.MISC
+            )
+        );
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openMenu.consumeClick()) {
+                Minecraft.getInstance().setScreen(
+                    new BuilderScreen()
+                );
+            }
+        });
+
+        SchematicManager.scan();
+
+        System.out.println("[AI AUTO BUILDER PRO] Client initialized!");
+    }
 }
