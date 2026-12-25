@@ -3,7 +3,6 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.14.6'
 }
 
-
 version = '0.1.0'
 group = 'com.vanz'
 
@@ -11,11 +10,27 @@ base {
     archivesName = 'ai-auto-builder-pro'
 }
 
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.fabricmc.net/'
+    }
+}
+
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.11'
     mappings loom.officialMojangMappings()
+
     modImplementation 'net.fabricmc:fabric-loader:0.18.1'
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
+}
+
+processResources {
+    inputs.property 'version', project.version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
