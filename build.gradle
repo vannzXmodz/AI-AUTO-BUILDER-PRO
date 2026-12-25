@@ -1,7 +1,8 @@
 
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.14.0'
+    id 'net.fabricmc.fabric-loom-remap' version '1.14.6'
 }
+
 
 version = '0.1.0'
 group = 'com.vanz'
